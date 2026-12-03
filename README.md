@@ -37,6 +37,25 @@ Open <http://127.0.0.1:8080>. The dashboard starts with 0% proxy loss; configure
 
 ![Dashboard demo](docs/screens/spec-08-demo.jpg)
 
+## Direct CLI transfer (without the dashboard)
+
+The sender and receiver can also communicate directly over UDP. This is useful for a quick transfer on one laptop or between two devices on the same network.
+
+On one laptop, start the receiver in one terminal:
+
+```sh
+dotnet run --project src/SRScope.Receiver -- --listen 5000 --out received.bin
+```
+
+In another terminal, send a message or a file to the receiver:
+
+```sh
+dotnet run --project src/SRScope.Sender -- --to 127.0.0.1:5000 --msg "hello SRScope"
+dotnet run --project src/SRScope.Sender -- --to 127.0.0.1:5000 --file ./myfile.bin
+```
+
+For two devices on the same Wi-Fi network, run the receiver the same way on the receiving device, then replace `127.0.0.1` with that device's LAN IP in the sender command. Allow incoming UDP on port 5000 through the receiver's firewall if needed. Both apps must use matching protocol settings when you override their defaults.
+
 ## Install standalone clients
 
 On Linux with `dotnet` and `zip` installed:
